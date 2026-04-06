@@ -1,0 +1,51 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(hello_world)
+
+# 找到ROS依赖（必须和你创建包时的依赖一致）
+find_package(catkin REQUIRED COMPONENTS
+  roscpp
+  rospy
+  std_msgs
+)
+
+# catkin包配置（默认即可）
+catkin_package(
+  CATKIN_DEPENDS roscpp rospy std_msgs
+)
+
+# 包含头文件路径
+include_directories(
+  ${catkin_INCLUDE_DIRS}
+)
+
+# 编译发布节点（源文件路径和你的代码完全对应）
+add_executable(hello_world_pub src/hello_world_pub.cpp)
+target_link_libraries(hello_world_pub ${catkin_LIBRARIES})
+
+# 编译订阅节点（源文件路径和你的代码完全对应）
+add_executable(hello_world_sub src/hello_world_sub.cpp)
+target_link_libraries(hello_world_sub ${catkin_LIBRARIES})
+cmake_minimum_required(VERSION 3.0.2)
+project(hello_world)
+
+find_package(catkin REQUIRED COMPONENTS
+  roscpp
+  rospy
+  std_msgs
+)
+
+catkin_package(
+  CATKIN_DEPENDS roscpp rospy std_msgs
+)
+
+include_directories(
+  ${catkin_INCLUDE_DIRS}
+)
+
+# 发布节点
+add_executable(hello_world_pub src/hello_world_pub.cpp)
+target_link_libraries(hello_world_pub ${catkin_LIBRARIES})
+
+# 订阅节点
+add_executable(hello_world_sub src/hello_world_sub.cpp)
+target_link_libraries(hello_world_sub ${catkin_LIBRARIES})
